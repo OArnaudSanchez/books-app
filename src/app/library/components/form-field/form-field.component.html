@@ -1,0 +1,20 @@
+<div class="form-group" [formGroup]="formGroup()">
+    <label [for]="id()">{{ label() }}</label>
+
+    @if(type() === 'select'){
+        <select class="form-control" [formControlName]="id()">
+            <ng-content></ng-content>
+        </select>
+    }
+    @else{
+        <input
+            [type]="type()"
+            [id]="id()"
+            class="form-control"
+            [formControlName]="id()"/>
+    }
+    
+    @if(formUtils.isInvalidField(id(), formGroup())){
+        <span class="text-danger">{{ formUtils.getFieldError(id(), formGroup()) }}</span>
+    }
+</div>
