@@ -1,0 +1,50 @@
+<div class="container my-4">
+  <h1 class="display-4 text-center">
+    Mi colección de <span class="text-primary">Libros</span>
+  </h1>
+
+  <form [formGroup]="libraryForm" (ngSubmit)="saveBook()">
+    <div class="form-group">
+      <label for="title">Titulo</label>
+      <input type="text" id="title" class="form-control" formControlName="title" />
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Descripción</label>
+      <input type="text" id="description" class="form-control" formControlName="description" />
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Autor</label>
+      <input type="text" id="author" class="form-control" formControlName="author" />
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <div class="form-group">
+      <label for="isbn">#ISBN</label>
+      <input type="text" id="isbn" class="form-control" formControlName="isbn" />
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <div class="form-group">
+      <label for="gender">Género</label>
+      <input type="text" id="gender" class="form-control" formControlName="gender" />
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <div class="form-group">
+      <label for="releaseDate">Release date</label>
+      <input type="date" id="releaseDate" class="form-control" formControlName="releaseDate"/>
+      <span class="text-danger">Este campo es requerido</span>
+    </div>
+
+    <!-- TODO: this button should stay disabled until the form is valid -->
+    <button class="btn btn-primary btn-block" [disabled]="libraryForm.invalid">Agregar libro</button>
+  </form>
+
+  @if(existBooks){
+    <app-table [books]="books()" />
+  }
+</div>

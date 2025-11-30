@@ -1,0 +1,27 @@
+<table class="table table-striped mt-5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Titulo</th>
+      <th>Descripción</th>
+      <th>Autor</th>
+      <th>ISBN#</th>
+      <th>Género</th>
+      <th>Fecha lanzamiento</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(book of books(); track book.id){
+      <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.description }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.gender }}</td>
+        <td>{{ book.releaseDate | date }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
