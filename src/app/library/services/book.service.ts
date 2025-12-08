@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from "@angular/core";
+import { computed, inject, Injectable, signal } from "@angular/core";
 import { AllowedGenres, Book } from "../models/book.model";
 import { LocalStorageService } from "./local-storage.service";
 
@@ -10,6 +10,24 @@ export class BookService{
     private readonly localStorageService = inject(LocalStorageService);
     readonly books = signal<Book[]>([]);
     readonly allowedGenres: AllowedGenres[] = ['Biography', 'Classic Fiction', 'Fantasy', 'History', 'Horror', 'Mystery', 'Science Fiction', 'Self-Help', 'Thriller'];
+
+    readonly pageSize = signal(5);
+    readonly currentPage = signal(1);
+
+    readonly paginatedBooks = computed(() => {
+        const startIndex = (this.currentPage() - 1) * this.pageSize();
+        return this.books().slice(startIndex, startIndex + this.pageSize());
+    });
+    
+    readonly totalPages = computed(() => Math.ceil(this.books().length / this.pageSize()));
+
+    readonly pageNumbers = computed(() => 
+        Array.from({ length: this.totalPages() }, (_, i) => i + 1)
+    );
+
+    setPage(page: number){
+        this.currentPage.set(page);
+    }
 
     constructor() {
         this.books.set(this.localStorageService.loadBooks());

@@ -1,4 +1,4 @@
-<table class="table table-striped mt-5">
+<table class="table table-responsive table-striped mt-5">
   <thead>
     <tr>
       <th>ID</th>
@@ -8,7 +8,7 @@
       <th>ISBN#</th>
       <th>Género</th>
       <th>Fecha lanzamiento</th>
-      <th></th>
+      <th colspan="2">Acciones</th>
     </tr>
   </thead>
   <tbody>
@@ -21,6 +21,11 @@
         <td>{{ book.isbn }}</td>
         <td>{{ book.genre }}</td>
         <td>{{ book.releaseDate | date }}</td>
+        <td (click)="updateBook(book)">
+          <span class="cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Update book">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M10 22.5h13M3.5 16L18 1.5A4.5 4.5 0 0 1 22.5 6L8 20.5H7c-1.974 0-3.377.584-5.02 1.68l-.48.32l.32-.48C2.917 20.376 3.5 18.973 3.5 17z" stroke-width="1"/></svg>
+          </span>
+        </td>
         <td (click)="deleteBook(book.id)">
           <span class="cursor-pointer" data-bs-toggle="tooltip" data-bs-placement="top" title="Delete book">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" d="M12 8.465L18.965 1.5l.177.177l.152.228a10.1 10.1 0 0 0 2.8 2.801l.23.153l.176.177L15.536 12l6.964 6.965l-.177.176l-.228.153a10.1 10.1 0 0 0-2.801 2.8l-.153.23l-.176.176L12 15.536L5.036 22.5l-.177-.177l-.153-.228a10.1 10.1 0 0 0-2.8-2.801l-.23-.153l-.176-.176L8.465 12L1.5 5.036l.177-.177l.229-.153a10.1 10.1 0 0 0 2.8-2.8l.153-.23l.177-.176z" stroke-width="1"/></svg>
@@ -29,4 +34,6 @@
       </tr>
     }
   </tbody>
+
+  <app-pagination />
 </table>

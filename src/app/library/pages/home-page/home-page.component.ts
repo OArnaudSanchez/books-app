@@ -18,7 +18,7 @@ export class HomePageComponent {
   private readonly bookService = inject(BookService);
   private readonly formBuilder = inject(FormBuilder);
 
-  books = computed(() => this.bookService.books());
+  books = computed(() => this.bookService.paginatedBooks());
   allowedGenres = this.bookService.allowedGenres;
 
   protected formUtils = FormUtils;
